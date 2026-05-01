@@ -266,10 +266,22 @@ async function syncAndBroadcastObservations(
   agentName: string,
   projectRoot?: string
 ): Promise<void> {
+  const seenObservationIds = new Set<number>();
+
   for (let i = 0; i < observations.length; i++) {
     const obsId = result.observationIds[i];
     const obs = observations[i];
     const chromaStart = Date.now();
+
+    if (seenObservationIds.has(obsId)) {
+      logger.debug('CHROMA', 'Skipping duplicate observation sync from deduped storage result', {
+        obsId,
+        type: obs.type,
+        title: obs.title || '(untitled)'
+      });
+      continue;
+    }
+    seenObservationIds.add(obsId);
 
     // Sync to Chroma (fire-and-forget, skipped if Chroma is disabled)
     dbManager.getChromaSync()?.syncObservation(
