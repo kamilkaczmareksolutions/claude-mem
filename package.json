@@ -170,6 +170,9 @@
   "optionalDependencies": {
     "tree-kill": "^1.2.2"
   },
+  "overrides": {
+    "tmp": "^0.2.7"
+  },
   "trustedDependencies": [
     "esbuild",
     "tree-sitter-c",
